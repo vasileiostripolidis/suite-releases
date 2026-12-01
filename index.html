@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Suite: DOC, XLS & PPT</title>
-<meta name="description" content="Suite: ελαφριά σουίτα γραφείου για Windows. DOC για κείμενα (Word), XLS για υπολογιστικά φύλλα (Excel), PPT για παρουσιάσεις (PowerPoint). Δωρεάν, χωρίς σύνδεση, χωρίς παρακολούθηση.">
+<title>Suite: DOC, XLS, PPT & ONE</title>
+<meta name="description" content="Suite: ελαφριά σουίτα γραφείου για Windows. DOC για κείμενα (Word), XLS για υπολογιστικά φύλλα (Excel), PPT για παρουσιάσεις (PowerPoint), ONE για σημειώσεις (OneNote). Δωρεάν, χωρίς σύνδεση, χωρίς παρακολούθηση.">
 <meta name="theme-color" content="#0d1117">
 <link rel="icon" href="suite.png" type="image/png">
-<meta property="og:title" content="Suite: DOC, XLS & PPT">
+<meta property="og:title" content="Suite: DOC, XLS, PPT & ONE">
 <meta property="og:description" content="A light, private office suite for Windows.">
 <meta property="og:image" content="https://vasileiostripolidis.github.io/suite-releases/suite.png">
 <style>
@@ -40,9 +40,10 @@ h1{font-size:clamp(40px,6vw,64px);line-height:1.05;margin:12px 0 18px;letter-spa
 .stack{position:relative;height:320px}
 .stack img{position:absolute;width:210px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}
 .stack img{width:170px}
-.stack .d{left:0;top:10px;transform:rotate(-9deg)}
-.stack .x{left:30%;top:70px;transform:rotate(2deg)}
-.stack .p{left:60%;top:20px;transform:rotate(10deg)}
+.stack .d{left:0;top:10px;transform:rotate(-10deg)}
+.stack .x{left:22%;top:80px;transform:rotate(-2deg)}
+.stack .p{left:44%;top:20px;transform:rotate(6deg)}
+.stack .o{left:66%;top:95px;transform:rotate(12deg)}
 section{padding:56px 0;border-top:1px solid var(--line)}
 h2{font-size:30px;letter-spacing:-.5px;margin:0 0 8px}
 .sub{color:var(--mute);margin:0 0 32px}
@@ -52,7 +53,7 @@ h2{font-size:30px;letter-spacing:-.5px;margin:0 0 8px}
 .card.doc:before{background:var(--blue)}
 .card.xls:before{background:var(--green)}
 .card.ppt:before{background:#c4482a}
-.card.ppt{grid-column:1/-1}
+.card.one:before{background:#7a3fb0}
 .card .head{display:flex;gap:16px;align-items:center;margin-bottom:14px}
 .card .head img{width:56px;height:56px}
 .card h3{margin:0;font-size:22px}
@@ -99,18 +100,18 @@ html[lang=en] [data-en]{display:revert}
   <div>
     <div class="tag"><span data-el>Δωρεάν · για Windows</span><span data-en>Free · for Windows</span></div>
     <h1><span data-el>Η σουίτα γραφείου που δεν σε βαραίνει.</span><span data-en>The office suite that stays out of your way.</span></h1>
-    <p class="lead"><span data-el><b>DOC</b> για κείμενα, <b>XLS</b> για υπολογιστικά φύλλα και <b>PPT</b> για παρουσιάσεις. Ανοίγουν και αποθηκεύουν αρχεία Word, Excel και PowerPoint, δουλεύουν χωρίς internet και δεν στέλνουν τίποτα πουθενά.</span><span data-en><b>DOC</b> for documents, <b>XLS</b> for spreadsheets and <b>PPT</b> for presentations. They open and save Word, Excel and PowerPoint files, work offline and send nothing anywhere.</span></p>
+    <p class="lead"><span data-el><b>DOC</b> για κείμενα, <b>XLS</b> για υπολογιστικά φύλλα, <b>PPT</b> για παρουσιάσεις και <b>ONE</b> για σημειώσεις. Ανοίγουν και αποθηκεύουν αρχεία Word, Excel και PowerPoint, δουλεύουν χωρίς internet και δεν στέλνουν τίποτα πουθενά.</span><span data-en><b>DOC</b> for documents, <b>XLS</b> for spreadsheets, <b>PPT</b> for presentations and <b>ONE</b> for notes. They open and save Word, Excel and PowerPoint files, work offline and send nothing anywhere.</span></p>
     <div class="cta">
       <a class="btn main" href="https://github.com/vasileiostripolidis/suite-releases/releases/latest/download/Suite_Setup.exe"><span data-el>Λήψη για Windows</span><span data-en>Download for Windows</span> ↓</a>
       <a class="btn alt" href="#apps"><span data-el>Τι περιέχει</span><span data-en>What's inside</span></a>
     </div>
     <div class="small"><span data-el>Ένα αρχείο εγκατάστασης· διαλέγεις εσύ τι θα εγκατασταθεί. Windows 10 / 11.</span><span data-en>One installer; you choose what gets installed. Windows 10 / 11.</span></div>
   </div>
-  <div class="stack" aria-hidden="true"><img class="d" src="doc.png" alt=""><img class="x" src="xls.png" alt=""><img class="p" src="ppt.png" alt=""></div>
+  <div class="stack" aria-hidden="true"><img class="d" src="doc.png" alt=""><img class="x" src="xls.png" alt=""><img class="p" src="ppt.png" alt=""><img class="o" src="one.png" alt=""></div>
 </div></div>
 
 <section id="apps"><div class="wrap">
-  <h2><span data-el>Τρεις εφαρμογές, ένα σπίτι</span><span data-en>Three apps, one home</span></h2>
+  <h2><span data-el>Τέσσερις εφαρμογές, ένα σπίτι</span><span data-en>Four apps, one home</span></h2>
   <p class="sub"><span data-el>Εγκατέστησε όποιες θέλεις. Ενημερώνονται μόνες τους, και η ενημέρωση της μίας ενημερώνει και τις άλλες.</span><span data-en>Install any of them. They keep themselves up to date, and updating one updates the others.</span></p>
   <div class="apps">
     <div class="card doc">
@@ -165,6 +166,22 @@ html[lang=en] [data-en]{display:revert}
       </ul>
       <div class="fmt"><code>.pptx</code><code>.pptm</code><code>.ppsx</code><code>.potx</code></div>
     </div>
+    <div class="card one">
+      <div class="head"><img src="one.png" alt=""><div><h3>ONE</h3><span data-el>Σημειώσεις</span><span data-en>Notes</span></div></div>
+      <ul data-el>
+        <li>Σημειωματάρια, ενότητες και σελίδες, όπως στο OneNote</li>
+        <li>Κλικ οπουδήποτε στη σελίδα και γράφεις· πίνακες, εικόνες, σύνδεσμοι</li>
+        <li>Ετικέτες εκκρεμότητας, σημαντικού, ερώτησης και σύνοψη ετικετών</li>
+        <li>Σχέδιο με πένα και μαρκαδόρο, αναζήτηση σε όλα, κάδος ανάκτησης</li>
+      </ul>
+      <ul data-en>
+        <li>Notebooks, sections and pages, as in OneNote</li>
+        <li>Click anywhere on a page and type; tables, pictures, links</li>
+        <li>To-do, important and question tags, with a tag summary</li>
+        <li>Pen and highlighter, search everything, recycle bin</li>
+      </ul>
+      <div class="fmt"><code>.onb</code><code>.html</code><code>.md</code><code>.txt</code><code>.pdf</code></div>
+    </div>
   </div>
 </div></section>
 
@@ -182,7 +199,7 @@ html[lang=en] [data-en]{display:revert}
   <p class="sub"><span data-el>Χωρίς δικαιώματα διαχειριστή.</span><span data-en>No administrator rights needed.</span></p>
   <ol class="steps">
     <li><span data-el>Κατέβασε και άνοιξε το <b>Suite_Setup.exe</b>.</span><span data-en>Download and open <b>Suite_Setup.exe</b>.</span></li>
-    <li><span data-el>Τσέκαρε <b>DOC</b>, <b>XLS</b>, <b>PPT</b> ή όποιο συνδυασμό θέλεις.</span><span data-en>Tick <b>DOC</b>, <b>XLS</b>, <b>PPT</b> or any combination.</span></li>
+    <li><span data-el>Τσέκαρε <b>DOC</b>, <b>XLS</b>, <b>PPT</b>, <b>ONE</b> ή όποιο συνδυασμό θέλεις.</span><span data-en>Tick <b>DOC</b>, <b>XLS</b>, <b>PPT</b>, <b>ONE</b> or any combination.</span></li>
     <li><span data-el>Πάτα <b>Εγκατάσταση</b>. Οι εφαρμογές μπαίνουν στο μενού Έναρξη.</span><span data-en>Press <b>Install</b>. The apps appear in the Start menu.</span></li>
   </ol>
 </div></section>
@@ -198,7 +215,7 @@ html[lang=en] [data-en]{display:revert}
     </div>
     <div class="card">
       <h3><span data-el>Χωρίς σύνδεση</span><span data-en>Offline</span></h3>
-      <p><span data-el>Περιέχει και τις τρεις εφαρμογές. Για υπολογιστές χωρίς internet ή για αντίγραφο σε USB.</span><span data-en>Contains all three apps. For computers without internet, or to keep on a USB stick.</span></p>
+      <p><span data-el>Περιέχει και τις τέσσερις εφαρμογές. Για υπολογιστές χωρίς internet ή για αντίγραφο σε USB.</span><span data-en>Contains all four apps. For computers without internet, or to keep on a USB stick.</span></p>
       <a class="btn alt" href="https://github.com/vasileiostripolidis/suite-releases/releases/latest/download/Suite_Setup_Offline.exe">Suite_Setup_Offline.exe ↓</a>
     </div>
   </div>
