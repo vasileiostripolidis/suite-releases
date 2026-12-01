@@ -27,19 +27,19 @@
 
 <br>
 
-<p align="center"><img src="./.github/assets/showcase.png" width="92%" alt="DOC, XLS and PPT side by side"></p>
+<p align="center"><img src="./.github/assets/showcase.png" width="92%" alt="DOC, XLS, PPT and ONE side by side"></p>
 
 <br>
 
 ## Overview
 
-Suite is a light office suite for Windows with three apps: **DOC** for documents, **XLS** for spreadsheets and **PPT** for presentations. One small installer asks which ones you want and installs only those. They open and save Microsoft Office files, run without an internet connection and keep themselves up to date; updating one updates the others too.
+Suite is a light office suite for Windows with four apps: **DOC** for documents, **XLS** for spreadsheets, **PPT** for presentations and **ONE** for notes. One small installer asks which ones you want and installs only those. They open and save Microsoft Office files, run without an internet connection and keep themselves up to date; updating one updates the others too.
 
 |  |  |
 |:--|:--|
-| **~200 KB** installer | Downloads only the apps you pick; the offline installer carries all three |
+| **~200 KB** installer | Downloads only the apps you pick; the offline installer carries all four |
 | **0** telemetry | No account, no ads, no analytics. Files stay on your computer |
-| **3** apps | DOC, XLS and PPT, installed together or on their own |
+| **4** apps | DOC, XLS, PPT and ONE, installed together or on their own |
 | **21** file formats | Word, Excel, PowerPoint, OpenDocument, RTF, PDF, Markdown, HTML, CSV and more |
 | **0** admin rights | Installs per user; no UAC prompt |
 
@@ -67,12 +67,20 @@ Opens and saves Excel files with their formulas. Charts, pivot tables, slicers, 
 </td>
 </tr>
 <tr>
-<td colspan="2" valign="top">
+<td width="50%" valign="top">
 
 #### PPT · presentations
 Opens and saves PowerPoint files. Slide layouts and themes, text with bullets and numbering, shapes, pictures, icons and tables; speaker notes, transitions, slide show with presenter view, and PDF export.
 
 <sub>`.pptx` `.pptm` `.ppsx` `.potx`</sub>
+
+</td>
+<td width="50%" valign="top">
+
+#### ONE · notes
+Notebooks, sections and pages, as in OneNote. Click anywhere on a page and type; to-do and other tags, tables, pictures and links; draw with pens and highlighters; search across all notebooks, recycle bin, page templates. Everything saves by itself.
+
+<sub>`.onb` · export to `.html` `.md` `.txt` `.pdf`</sub>
 
 </td>
 </tr>
@@ -88,10 +96,12 @@ Opens and saves PowerPoint files. Slide layouts and themes, text with bullets an
 <td align="center"><sub><b>XLS</b>: formulas and a chart that follows the data</sub></td>
 </tr>
 <tr>
-<td colspan="2"><img src="./.github/assets/app-ppt.png" alt="PPT"></td>
+<td width="50%"><img src="./.github/assets/app-ppt.png" alt="PPT"></td>
+<td width="50%"><img src="./.github/assets/app-one.png" alt="ONE"></td>
 </tr>
 <tr>
-<td colspan="2" align="center"><sub><b>PPT</b>: slides with a theme, bullets and shapes</sub></td>
+<td align="center"><sub><b>PPT</b>: slides with a theme, bullets and shapes</sub></td>
+<td align="center"><sub><b>ONE</b>: a page with to-dos, a table and ink</sub></td>
 </tr>
 </table>
 
@@ -100,13 +110,13 @@ Opens and saves PowerPoint files. Slide layouts and themes, text with bullets an
 ## Install
 
 1. Download **[Suite_Setup.exe](https://github.com/vasileiostripolidis/suite-releases/releases/latest/download/Suite_Setup.exe)** and open it.
-2. Tick **DOC**, **XLS**, **PPT**, or any combination.
+2. Tick **DOC**, **XLS**, **PPT**, **ONE**, or any combination.
 3. Press **Install**. The apps appear in the Start menu.
 
 | Installer | Size | When to use it |
 |:--|:--|:--|
 | `Suite_Setup.exe` | ~200 KB | Normal choice. Fetches the latest version of the apps you pick |
-| `Suite_Setup_Offline.exe` | ~21 MB | Computers without internet, or a copy to keep on a USB stick |
+| `Suite_Setup_Offline.exe` | ~25 MB | Computers without internet, or a copy to keep on a USB stick |
 
 Windows 10 / 11, 64-bit. The installers are not code-signed yet, so SmartScreen may ask once: *More info → Run anyway*. Run the installer again any time to add another app.
 
@@ -136,7 +146,7 @@ Found a problem? [Open an issue](https://github.com/vasileiostripolidis/suite-re
 
 ### 🇬🇷 Ελληνικά
 
-Η **Suite** είναι μια ελαφριά σουίτα γραφείου για Windows με τρεις εφαρμογές: το **DOC** για κείμενα (αρχεία Word), το **XLS** για υπολογιστικά φύλλα (αρχεία Excel) και το **PPT** για παρουσιάσεις (αρχεία PowerPoint). Κατεβάζεις ένα μικρό αρχείο εγκατάστασης και διαλέγεις τι θα εγκατασταθεί. Δουλεύουν χωρίς internet, χωρίς λογαριασμό και χωρίς παρακολούθηση, και ενημερώνονται μόνες τους· η ενημέρωση της μίας ενημερώνει και τις άλλες.
+Η **Suite** είναι μια ελαφριά σουίτα γραφείου για Windows με τέσσερις εφαρμογές: το **DOC** για κείμενα (αρχεία Word), το **XLS** για υπολογιστικά φύλλα (αρχεία Excel), το **PPT** για παρουσιάσεις (αρχεία PowerPoint) και το **ONE** για σημειώσεις (όπως το OneNote). Κατεβάζεις ένα μικρό αρχείο εγκατάστασης και διαλέγεις τι θα εγκατασταθεί. Δουλεύουν χωρίς internet, χωρίς λογαριασμό και χωρίς παρακολούθηση, και ενημερώνονται μόνες τους· η ενημέρωση της μίας ενημερώνει και τις άλλες.
 
 **[Λήψη για Windows](https://github.com/vasileiostripolidis/suite-releases/releases/latest/download/Suite_Setup.exe)** · [Χωρίς σύνδεση](https://github.com/vasileiostripolidis/suite-releases/releases/latest/download/Suite_Setup_Offline.exe) · [Ιστοσελίδα](https://vasileiostripolidis.github.io/suite-releases/)
 

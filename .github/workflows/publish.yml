@@ -1,6 +1,6 @@
 # Δημοσίευση έκδοσης της σουίτας. Τρέχει εδώ (δημόσιο αποθετήριο, χωρίς χρέωση λεπτών) μετά το χτίσιμο των
 # εφαρμογών στο ιδιωτικό αποθετήριο, που ανεβάζει τα υπογεγραμμένα αρχεία εγκατάστασης σε μια προσωρινή
-# (draft) έκδοση «staging-…». Εδώ φτιάχνονται τα doc.json/xls.json/ppt.json (ενημερώσεις), το Suite_Setup
+# (draft) έκδοση «staging-…». Εδώ φτιάχνονται τα doc.json/xls.json/ppt.json/one.json (ενημερώσεις), το Suite_Setup
 # και το Suite_Setup_Offline, και δημοσιεύεται η νέα «τελευταία έκδοση». Δεν χρειάζεται κανένα secret.
 # Το πρόγραμμα εγκατάστασης (.github/installer) είναι αντίγραφο του installer/ του ιδιωτικού αποθετηρίου.
 name: Δημοσίευση
@@ -48,13 +48,13 @@ jobs:
           set -e
           N=$(gh release list -R "$PUB" --limit 100 --json tagName --jq '[.[].tagName | select(test("^r[0-9]+$")) | ltrimstr("r") | tonumber] | max // 0')
           TAG="r$((N + 1))"; echo "tag=$TAG" >> "$GITHUB_OUTPUT"; export TAG
-          for a in doc xls ppt; do curl -fsSL -o cur-$a.json "https://github.com/$PUB/releases/latest/download/$a.json" || echo '{}' > cur-$a.json; done
+          for a in doc xls ppt one; do curl -fsSL -o cur-$a.json "https://github.com/$PUB/releases/latest/download/$a.json" || echo '{}' > cur-$a.json; done
           python3 - <<'PY'
           import json, os, glob, datetime
           tag = os.environ['TAG']; pub = os.environ['PUB']; notes = os.environ.get('NOTES', '')
           now = datetime.datetime.now(datetime.UTC).strftime('%Y-%m-%dT%H:%M:%SZ')
           summary = []
-          for app, NAME in (('doc', 'DOC'), ('xls', 'XLS'), ('ppt', 'PPT')):
+          for app, NAME in (('doc', 'DOC'), ('xls', 'XLS'), ('ppt', 'PPT'), ('one', 'ONE')):
               cur = json.load(open(f'cur-{app}.json'))
               exes = glob.glob(f'new/{NAME}_*_x64-setup.exe')
               if exes:
@@ -82,7 +82,7 @@ jobs:
       - name: Suite_Setup και Suite_Setup_Offline
         run: |
           set -e
-          for app in doc xls ppt; do
+          for app in doc xls ppt one; do
             NAME=$(echo $app | tr a-z A-Z)
             F=$(ls new/${NAME}_*_x64-setup.exe 2>/dev/null | head -1 || true)
             if [ -n "$F" ]; then cp "$F" apps-bin/$NAME.exe
@@ -94,7 +94,8 @@ jobs:
           V=$(cat ../../version.txt 2>/dev/null); [ -n "$V" ] || V=1.1.${{ github.run_number }}
           makensis -V2 -DVERSION=$V suite.nsi
           PPT=""; [ -f ../../apps-bin/PPT.exe ] && PPT="-DPPT_EXE=../../apps-bin/PPT.exe"
-          makensis -V2 -DOFFLINE -DVERSION=$V -DDOC_EXE=../../apps-bin/DOC.exe -DXLS_EXE=../../apps-bin/XLS.exe $PPT suite.nsi
+          ONE=""; [ -f ../../apps-bin/ONE.exe ] && ONE="-DONE_EXE=../../apps-bin/ONE.exe"
+          makensis -V2 -DOFFLINE -DVERSION=$V -DDOC_EXE=../../apps-bin/DOC.exe -DXLS_EXE=../../apps-bin/XLS.exe $PPT $ONE suite.nsi
           mv Suite_Setup.exe Suite_Setup_Offline.exe ../../out/
           cp ../../new/*-setup.exe ../../out/ 2>/dev/null || true
           ls -la ../../out
@@ -106,7 +107,7 @@ jobs:
             for i in $(seq 1 24); do curl -fsSIL -o /dev/null "https://github.com/$PUB/releases/latest/download/$f" && break; sleep 10; done
             curl -fsSIL -o /dev/null "https://github.com/$PUB/releases/latest/download/$f" && echo "ok $f" || { echo "ΛΕΙΠΕΙ $f"; exit 1; }
           done
-          for a in doc xls ppt; do curl -fsSL "https://github.com/$PUB/releases/latest/download/$a.json" 2>/dev/null | jq -r '"\(.version)"' || true; done
+          for a in doc xls ppt one; do curl -fsSL "https://github.com/$PUB/releases/latest/download/$a.json" 2>/dev/null | jq -r '"\(.version)"' || true; done
       - name: Διαγραφή της προσωρινής έκδοσης
         if: always() && inputs.staging != ''
         run: gh release delete "${{ inputs.staging }}" -R "$PUB" --yes --cleanup-tag || true
@@ -124,7 +125,7 @@ jobs:
           Invoke-WebRequest "$u/Suite_Setup.exe" -OutFile Suite_Setup.exe; Invoke-WebRequest "$u/Suite_Setup_Offline.exe" -OutFile Suite_Setup_Offline.exe
           function Installed($n) { Test-Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\$n" }
           function Run($exe, $apps) { $p = Start-Process -FilePath ".\$exe" -ArgumentList '/S', "/APPS=$apps" -Wait -PassThru; "$exe /APPS=$apps → κωδικός $($p.ExitCode)"; if ($p.ExitCode -ne 0) { throw "αποτυχία $exe" } }
-          Run 'Suite_Setup.exe' 'doc,xls,ppt'
-          foreach ($n in 'DOC', 'XLS', 'PPT') { if (-not (Installed $n)) { throw "Δεν εγκαταστάθηκε το $n" }; "$n " + (Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\$n").DisplayVersion }
-          Run 'Suite_Setup_Offline.exe' 'ppt'
+          Run 'Suite_Setup.exe' 'doc,xls,ppt,one'
+          foreach ($n in 'DOC', 'XLS', 'PPT', 'ONE') { if (-not (Installed $n)) { throw "Δεν εγκαταστάθηκε το $n" }; "$n " + (Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\$n").DisplayVersion }
+          Run 'Suite_Setup_Offline.exe' 'ppt,one'
           'Όλοι οι έλεγχοι πέρασαν.'
